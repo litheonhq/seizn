@@ -78,7 +78,26 @@ export class InMemoryAuthorAuditLogStore implements AuthorAuditLogStore {
   constructor(private readonly entries: AuthorAuditLogEntry[] = []) {}
 
   log(entry: AuthorAuditLogEntry): void {
-    this.entries.push(entry);
+    const previousHash = entry.parentDecisionId
+      ? (this.entries.find((candidate) => candidate.decisionId === entry.parentDecisionId)?.entryHash ?? null)
+      : null;
+    const entryWithHash: AuthorAuditLogEntry = {
+      ...entry,
+      previousHash,
+      entryHash: computeAuthorAuditEntryHash({
+        previousHash,
+        projectId: entry.projectId,
+        userId: entry.userId,
+        eventType: entry.eventType,
+        payload: entry.payload,
+        llmMeta: entry.llmMeta ?? null,
+        sourceSpan: entry.sourceSpan ?? null,
+        decisionId: entry.decisionId,
+        parentDecisionId: entry.parentDecisionId ?? null,
+        createdAt: entry.createdAt,
+      }),
+    };
+    this.entries.push(entryWithHash);
   }
 
   search(filter: AuthorAuditSearchFilter = {}): AuthorAuditLogEntry[] {

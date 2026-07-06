@@ -73,6 +73,7 @@
     "@upstash/redis": "^1.36.1",
     "@xyflow/react": "^12.10.0",
     "ai": "^6.0.69",
+    "fast-xml-parser": "^5.9.3",
     "gray-matter": "^4.0.3",
     "iconv-lite": "^0.7.2",
     "lucide-react": "^0.563.0",
@@ -143,7 +144,7 @@
     "serialize-javascript": "^7.0.4",
     "terser-webpack-plugin": "^5.3.17",
     "underscore": "^1.13.8",
-    "fast-xml-parser": "^5.3.8",
+    "fast-xml-parser": "$fast-xml-parser",
     "eslint-plugin-react-hooks": "7.0.1",
     "next": {
       "postcss": "^8.5.10"

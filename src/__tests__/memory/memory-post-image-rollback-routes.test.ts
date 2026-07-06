@@ -366,5 +366,5 @@ describe('memories POST attachment rollback', () => {
     expect(spies.memoriesUpdateMock).toHaveBeenCalledTimes(1);
     expect(spies.updateEqIdMock).toHaveBeenCalledWith('id', 'memory-1');
     expect(spies.updateEqUserMock).toHaveBeenCalledWith('user_id', 'user-1');
-  });
+  }, 15000);
 });

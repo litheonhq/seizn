@@ -16,7 +16,6 @@ import {
   Clock3Icon,
   GitBranchIcon,
   RefreshCwIcon,
-  ScrollTextIcon,
   UserRoundIcon,
 } from "lucide-react";
 import { DASHBOARD_ROUTES, authorTabHref } from "@/lib/dashboard-routes";

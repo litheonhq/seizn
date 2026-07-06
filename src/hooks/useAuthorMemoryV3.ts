@@ -463,9 +463,8 @@ export function useAuthorAuditLogPages(
   projectId?: string,
   options?: { types?: string[]; pageSize?: number },
 ) {
-  const types = options?.types ?? [];
   const pageSize = options?.pageSize ?? 50;
-  const typesKey = useMemo(() => [...types].sort().join(','), [types]);
+  const typesKey = useMemo(() => [...(options?.types ?? [])].sort().join(','), [options?.types]);
 
   const getKey = (pageIndex: number, previousPageData: AuthorAuditLogPage | null) => {
     if (!projectId) return null;

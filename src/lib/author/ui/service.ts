@@ -1167,6 +1167,7 @@ export class AuthorUiService {
     // validation, claim higher tier, or zero out their own metering.
     // Only the sync.* family is user-facing; byok/usage/tier are
     // server-managed and updated through their dedicated endpoints.
+    parseFieldPath(field);
     if (!isAllowedSettingsField(field)) {
       throw new AuthorUiValidationError(`field "${field}" is not user-writable`);
     }

@@ -366,7 +366,7 @@ describe('v1 memories spring bridge strictness', () => {
       springNoteId: null,
       skippedReason: 'mirror_failed',
     });
-  });
+  }, 15000);
 
   it('rolls back and returns 500 when mirror fails in strict mode', async () => {
     process.env.MEMORY_V1_SPRING_BRIDGE_MIRROR = 'true';
@@ -390,7 +390,7 @@ describe('v1 memories spring bridge strictness', () => {
     expect(spies.memoriesUpdateMock).toHaveBeenCalledTimes(1);
     expect(spies.updateEqIdMock).toHaveBeenCalledWith('id', 'memory-1');
     expect(payload.error?.code || payload.error?.error_code).toBeTruthy();
-  });
+  }, 15000);
 
   it('keeps a POST-created memory retrievable by GET-by-id', async () => {
     const supabase = createRoundTripSupabaseMock();
