@@ -9,7 +9,7 @@ Seizn is split into two public product surfaces: `www.seizn.com` serves Author M
 
 | Category | Technology | Version | Notes |
 |----------|-----------|---------|-------|
-| Framework | Next.js | ^16.1.6 | App Router, Turbopack (dev), standalone output for Docker |
+| Framework | Next.js | ^16.2.10 | App Router, Turbopack (dev), standalone output for Docker |
 | Language | TypeScript | ^5 | Strict mode, bundler module resolution |
 | Runtime | Node.js | 20 | Alpine-based Docker image |
 | Package Manager | npm | (lockfile) | `npm ci` in CI/CD pipelines |
@@ -96,7 +96,7 @@ Seizn is split into two public product surfaces: `www.seizn.com` serves Author M
 | PII Detection | Custom + Presidio (optional) | -- | `src/lib/pii/` with scanner, pipeline, config |
 | Memory Moderation | OpenAI Moderation + local fallback | -- | `SEIZN_FEATURE_MODERATION=true` enables write-time and recall-time policy checks via `src/lib/moderation/guard.ts`; policies live in `moderation_policies` and dashboard controls are under `/dashboard/moderation`. |
 | Provenance | KMS Signing | -- | AWS KMS, Azure Key Vault, Google Cloud KMS for content signing |
-| Observability | OpenTelemetry | ^2.5.0 | OTLP HTTP/Proto export, custom GenAI semantic conventions |
+| Observability | OpenTelemetry | ^0.220.0 / ^2.9.0 | OTLP HTTP/Proto export, custom GenAI semantic conventions |
 | Error Tracking | Sentry | ^10.32.1 | Instrumentation client + server, PII pipeline integration |
 | Analytics | PostHog | ^1.316.0 | TTFS tracking, conversion funnels, feature usage |
 | RUM | web-vitals | ^4.2.4 | WebVitalsReporter component in root layout |
@@ -186,7 +186,7 @@ Translation method: JSON dictionary files in `src/i18n/dictionaries/{locale}.jso
 
 | Library | Version | Purpose |
 |---------|---------|---------|
-| `next` | ^16.1.6 | Full-stack React framework (App Router) |
+| `next` | ^16.2.10 | Full-stack React framework (App Router) |
 | `@supabase/supabase-js` | ^2.90.0 | PostgreSQL database client with RLS |
 | `next-auth` | ^5.0.0-beta.30 | Authentication (JWT, OAuth, Credentials) |
 | `@node-saml/node-saml` | ^5.1.0 | SAML 2.0 processing for Enterprise SSO (ACS, metadata, assertions) |
